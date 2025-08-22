@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Haven</title>
+
+  <!-- Fuentes y librerías -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="fa-solid fa-book-open-reader"></i> Book Haven
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#catalogo">Categorías</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resenas">Reseñas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item">
+            <button id="darkToggle" class="btn btn-outline-light ms-lg-3"><i class="fa-regular fa-moon me-1"></i> Modo Oscuro</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero hero-section" id="inicio">
+    <div class="content">
+      <h1>Tu refugio literario</h1>
+      <p class="lead mb-4">Café calentito, luz tenue y una montaña de historias. Quédate a leer.</p>
+      <a class="btn cta-btn btn-lg" href="#catalogo">Explorar libros</a>
+
+      <!-- Buscador -->
+      <div class="search-wrap container mt-4">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="input-group input-group-lg">
+              <input id="searchInput" class="form-control" type="search" placeholder="Busca por título o autor…">
+              <button class="btn btn-light" id="clearSearch" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATÁLOGO -->
+<main class="container py-5" id="catalogo">
+  <h2 class="text-center mb-4">Libros destacados</h2>
+  <div class="row g-4" id="bookGrid">
+
+    <!-- Card 1 -->
+      <div class="col-sm-6 col-lg-3">
+      <article class="glass-card p-3 h-100 book-card" data-title="Los Mejores Cuentos de Edgar Allan Poe" data-author="Edgar Allan Poe">
+        <img class="book-cover" src="img/cuentos-edgar-allan-poe.png" alt="Edgar Allan Poe">
+        <div class="pt-3">
+          <span class="badge badge-genre">Terror</span>
+          <h5 class="mt-2">Los Mejores Cuentos de Edgar Allan Poe</h5>
+          <p class="text-muted small mb-3">Edgar Allan Poe</p>
+          <p class="mb-3">Historias de terror de Edgar Allan Poe.</p>
+          <div class="d-flex gap-2">
+            <a href="assets/pdfs/Edgar-Allan-Poe-Cuentos.pdf" target="_blank" class="btn btn-sm btn-primary">¡Leer ya!</a>
+            <button class="btn btn-sm btn-outline-secondary fav-btn" data-id="b1">
+              <i class="fa-regular fa-heart me-1"></i> Favorito
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+
+    <!-- Card 2 -->
+    <div class="col-sm-6 col-lg-3">
+      <article class="glass-card p-3 h-100 book-card" data-title="1984" data-author="George Orwell">
+        <img class="book-cover" src="https://covers.openlibrary.org/b/id/7222246-L.jpg" alt="1984">
+        <div class="pt-3">
+          <span class="badge badge-genre">Distopía</span>
+          <h5 class="mt-2">1984</h5>
+          <p class="text-muted small mb-3">George Orwell</p>
+          <p class="mb-3">Vigilia, control y rebeldía en un clásico atemporal.</p><br>
+          <div class="d-flex gap-2">
+            <a href="assets/pdfs/1984.pdf" target="_blank" class="btn btn-sm btn-primary">¡Leer ya!</a>
+            <button class="btn btn-sm btn-outline-secondary fav-btn" data-id="b2">
+              <i class="fa-regular fa-heart me-1"></i> Favorito
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-sm-6 col-lg-3">
+      <article class="glass-card p-3 h-100 book-card" data-title="Cien años de soledad" data-author="Gabriel García Márquez">
+        <img class="book-cover" src="img/100.webp" alt="Cien años de soledad">
+        <div class="pt-3">
+          <span class="badge badge-genre">Realismo mágico</span>
+          <h5 class="mt-2">Cien años de soledad</h5>
+          <p class="text-muted small mb-3">Gabriel García Márquez</p>
+          <p class="mb-3">La saga de los Buendía en Macondo.</p><br>
+          <div class="d-flex gap-2">
+            <a href="assets/pdfs/García Márquez - Cien años de soledad.pdf" target="_blank" class="btn btn-sm btn-primary">¡Leer ya!</a>
+            <button class="btn btn-sm btn-outline-secondary fav-btn" data-id="b3">
+              <i class="fa-regular fa-heart me-1"></i> Favorito
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-sm-6 col-lg-3">
+      <article class="glass-card p-3 h-100 book-card" data-title="Delirio" data-author="Laura Restrepo">
+        <img class="book-cover" src="img/Delirio.webp" alt="Delirio">
+        <div class="pt-3">
+          <span class="badge badge-genre">Ficción moderna</span>
+          <h5 class="mt-2">Delirio</h5>
+          <p class="text-muted small mb-3">Laura Restrepo</p>
+          <p class="mb-3">Todos los secretos están guardados en un mismo cajón.</p>
+          <div class="d-flex gap-2">
+            <a href="assets/pdfs/Delirio-Laura-Restrepo.pdf" target="_blank" class="btn btn-sm btn-primary">¡Leer ya!</a>
+            <button class="btn btn-sm btn-outline-secondary fav-btn" data-id="b4">
+              <i class="fa-regular fa-heart me-1"></i> Favorito
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+
+  <!-- RECOMENDACIONES (Carrusel) -->
+  <section class="container pb-5">
+    <h2 class="text-center mb-4">Recomendaciones para ti</h2>
+    <div id="recCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <div class="card mx-auto p-4 text-center glass-card" style="max-width:680px">
+            <img src="img/images.jpg" class="mx-auto mb-3" style="max-height:220px" alt="El Cuervo">
+            <h5>El Cuervo</h5>
+            <p class="text small">Edgar Allan Poe</p>
+            <p>Nunca más.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="card mx-auto p-4 text-center glass-card" style="max-width:680px">
+            <img src="https://covers.openlibrary.org/b/id/7222246-L.jpg" class="mx-auto mb-3" style="max-height:220px" alt="1984">
+            <h5>1984</h5>
+            <p class="text small">George Orwell</p>
+            <p>Distopía visionaria que sigue estremeciendo.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="card mx-auto p-4 text-center glass-card" style="max-width:680px">
+            <img src="img/Portada---CIEN-AÑOS-DE-SOLEDAD.webp" class="mx-auto mb-3" style="max-height:220px" alt="1984">
+            <h5>Cien años de soledad</h5>
+            <p class="text small">Gabriel García Márquez</p>
+            <p>El realismo mágico en su máxima expresión.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="card mx-auto p-4 text-center glass-card" style="max-width:680px">
+            <img src="img/coraline.webp" class="mx-auto mb-3" style="max-height:220px" alt="1984">
+            <h5>Coraline</h5>
+            <p class="text small">Neil Gaiman</p>
+            <p>Una fantasía magnífica y siniestra.</p>
+          </div>
+        </div>
+
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#recCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+      <button class="carousel-control-next" type="button" data-bs-target="#recCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+    </div>
+  </section>
+
+  <!-- CLUB DE LECTURA -->
+<section class="container py-5" id="club">
+  <h2 class="text-center mb-4">Club de lectura</h2>
+
+  <!-- Chat -->
+  <div class="chat-box glass-card p-3 mb-5">
+    <div id="chatMessages" class="chat-messages mb-3"></div>
+    <div class="input-group">
+      <input id="chatInput" type="text" class="form-control" placeholder="Escribe tu mensaje...">
+      <button id="sendBtn" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Formulario de inscripción -->
+  <div class="glass-card p-4">
+    <h3 class="mb-3 text-center">Inscríbete al Club</h3>
+    <form id="clubForm" class="row g-3">
+      <div class="col-md-6">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input type="text" id="nombre" class="form-control" placeholder="Tu nombre" required>
+      </div>
+      <div class="col-md-6">
+        <label for="apellido" class="form-label">Apellido</label>
+        <input type="text" id="apellido" class="form-control" placeholder="Tu apellido" required>
+      </div>
+      <div class="col-md-6">
+        <label for="telefono" class="form-label">Teléfono</label>
+        <input type="tel" id="telefono" class="form-control" placeholder="Ej: +57 300 1234567" required>
+      </div>
+      <div class="col-md-6">
+        <label for="correo" class="form-label">Correo electrónico</label>
+        <input type="email" id="correo" class="form-control" placeholder="ejemplo@email.com" required>
+      </div>
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary">Enviar inscripción</button>
+      </div>
+    </form>
+    <div id="formMsg" class="mt-3 text-center"></div>
+  </div>
+</section>
+
+  <!-- RESEÑAS -->
+  <section class="container pb-5" id="resenas">
+    <h2 class="text-center mb-4">Reseñas de lectores</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="review">
+          <strong><i class="fa-solid fa-user me-1"></i> Ana López</strong>
+          <div class="text-warning mb-2">★★★★★</div>
+          <p>El ambiente de la web es tan acogedor que siempre termino agregando algo a mi lista.</p><br>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="review">
+          <strong><i class="fa-solid fa-user me-1"></i> Carlos Méndez</strong>
+          <div class="text-warning mb-2">★★★★☆</div>
+          <p>El modo oscuro es perfecto para leer de noche. ¡Sigan así!</p>
+          <br>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pt-5 pb-4" id="contacto">
+    <div class="container text-center">
+      <h5 class="mb-3">Book Haven</h5>
+      <p class="mb-3">Un rincón para quedarte y leer.</p>
+      <form class="d-flex justify-content-center gap-2 mb-3">
+        <input type="email" class="form-control w-auto" placeholder="Tu correo" />
+        <button class="btn btn-primary"><i class="fa-regular fa-paper-plane me-1"></i> Suscribirme</button>
+      </form>
+      <div class="mb-3">
+        <a class="text-decoration-none text-light me-3" href="#"><i class="fab fa-facebook"></i></a>
+        <a class="text-decoration-none text-light me-3" href="#"><i class="fab fa-instagram"></i></a>
+        <a class="text-decoration-none text-light" href="#"><i class="fab fa-x-twitter"></i></a>
+      </div>
+      <div class="small">© 2025 Book Haven</div>
+    </div>
+  </footer>
+
+<!-- 🎵 REPRODUCTOR DE AMBIENTE -->
+<button id="musicToggle" class="music-btn" aria-pressed="false" aria-label="Activar música">
+  <i class="fa-solid fa-music"></i>
+</button>
+
+<audio id="bgMusic" preload="none" crossorigin="anonymous" playsinline>
+  <!-- Puedes reemplazar por un MP3 local: assets/audio/lofi.mp3 -->
+  <source src="assets/Yiruma, (이루마) - River Flows in You - YirumaVEVO.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+  <!-- VISOR PDF -->
+<div id="pdfViewer" class="modal fade" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">📖 Leyendo libro...</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" src="" width="100%" height="600px" style="border:none;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+
+
+
+</body>
+</html>
